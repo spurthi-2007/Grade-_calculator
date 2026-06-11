@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Grade Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      color: #333;
+      margin-top: 50px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      border: 2px solid #3498db;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1abc9c;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎓 Student Grade Calculator</h2>
+
+  <input type="number" id="sub1" placeholder="Subject 1 Marks"><br>
+  <input type="number" id="sub2" placeholder="Subject 2 Marks"><br>
+  <input type="number" id="sub3" placeholder="Subject 3 Marks"><br><br>
+
+  <button onclick="calculate()">Calculate Grade</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      let s1 = parseInt(document.getElementById("sub1").value) || 0;
+      let s2 = parseInt(document.getElementById("sub2").value) || 0;
+      let s3 = parseInt(document.getElementById("sub3").value) || 0;
+
+      let avg = (s1 + s2 + s3) / 3;
+      let grade = "";
+
+      if (avg >= 90) grade = "A 🎉";
+      else if (avg >= 75) grade = "B 🙂";
+      else if (avg >= 60) grade = "C 😐";
+      else grade = "D 😢";
+
+      document.getElementById("result").innerHTML =
+        "Average: " + avg.toFixed(2) + "<br>Grade: " + grade;
+    }
+  </script>
+</body>
+</html>
